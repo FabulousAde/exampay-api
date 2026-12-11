@@ -21,7 +21,7 @@ class User < ApplicationRecord
 
     candidate_hash = OpenSSL::KDF.pbkdf2_hmac(
       candidate,
-      salt,
+      salt: salt,
       iterations: 100_000,
       length: 32,
       hash: "sha256"
@@ -36,7 +36,7 @@ class User < ApplicationRecord
     salt = SecureRandom.hex(16)
     digest = OpenSSL::KDF.pbkdf2_hmac(
       password,
-      salt,
+      salt: salt,
       iterations: 100_000,
       length: 32,
       hash: "sha256"
