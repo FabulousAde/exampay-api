@@ -7,7 +7,10 @@
 !/tmp/.keep
 /storage/*
 !/storage/.keep
-.env*
 !.env.example
 /config/master.key
 /config/credentials/*.key
+
+# Editor settings
+config.bat
+node_modules
