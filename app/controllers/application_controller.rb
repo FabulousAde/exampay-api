@@ -21,9 +21,9 @@ class ApplicationController < ActionController::API
   def encode_token(payload)
     body = { "user_id" => payload["user_id"], "exp" => 24.hours.from_now.to_i }.to_json
     header = { alg: "HS256", typ: "JWT" }.to_json
-    segments = [base64(header), base64(body)]
+    segments = [ base64(header), base64(body) ]
     signature = OpenSSL::HMAC.digest("SHA256", jwt_secret, segments.join("."))
-    (segments + [base64(signature)]).join(".")
+    (segments + [ base64(signature) ]).join(".")
   end
 
   def decode_token(token)

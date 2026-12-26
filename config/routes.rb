@@ -6,11 +6,11 @@ Rails.application.routes.draw do
       post "login", to: "auth#login"
       get "me", to: "auth#me"
 
-      resources :exam_types, only: [:index, :show]
-      resources :subjects, only: [:index]
-      resources :questions, only: [:index]
-      resources :exam_sessions, only: [:create, :show] do
-        resources :attempts, only: [:create]
+      resources :exam_types, only: [ :index, :show ]
+      resources :subjects, only: [ :index ]
+      resources :questions, only: [ :index ]
+      resources :exam_sessions, only: [ :create, :show ] do
+        resources :attempts, only: [ :create ]
       end
     end
   end

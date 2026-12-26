@@ -27,7 +27,7 @@ class CreateExamPracticeApi < ActiveRecord::Migration[8.1]
       t.references :subject, null: false, foreign_key: true
       t.timestamps
     end
-    add_index :exam_type_subjects, [:exam_type_id, :subject_id], unique: true
+    add_index :exam_type_subjects, [ :exam_type_id, :subject_id ], unique: true
 
     create_table :exam_sessions do |t|
       t.references :user, null: false, foreign_key: true

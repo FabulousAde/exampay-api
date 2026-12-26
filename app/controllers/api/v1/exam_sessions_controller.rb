@@ -14,7 +14,7 @@ module Api
       end
 
       def show
-        session = current_user.exam_sessions.includes(attempts: [:question, :question_option]).find(params[:id])
+        session = current_user.exam_sessions.includes(attempts: [ :question, :question_option ]).find(params[:id])
         render json: exam_session_json(session)
       end
 
